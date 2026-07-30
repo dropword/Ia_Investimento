@@ -54,8 +54,14 @@ try {
 
 git branch -M $branchName
 
-$existingRemote = git remote get-url origin 2>$null | Out-String
-if ($existingRemote.Trim()) {
+$existingRemote = $null
+try {
+    $existingRemote = git remote get-url origin 2>$null | Out-String
+} catch {
+    $existingRemote = $null
+}
+
+if ($existingRemote -and $existingRemote.Trim()) {
     Write-Host "Origin já existe: $existingRemote"
     if ($existingRemote.Trim() -ne $remoteUrl) {
         Write-Host "Atualizando origin para $remoteUrl"
