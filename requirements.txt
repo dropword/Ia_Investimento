@@ -1,0 +1,6 @@
+pandas
+duckdb
+numpy
+MetaTrader5
+pytest
+pytest-cov
